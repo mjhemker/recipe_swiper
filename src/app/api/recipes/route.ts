@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { edamamProvider } from '@/lib/providers/edamam';
+import { mealdbProvider } from '@/lib/providers/mealdb';
 import { parseCsvParam } from '@/lib/providers/base';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
     const cursor = searchParams.get('cursor') || undefined;
     const q = searchParams.get('q') || undefined;
 
-    const { recipes, cursor: nextCursor } = await edamamProvider.search({
+    const { recipes, cursor: nextCursor } = await mealdbProvider.search({
       q,
       diets,
       allergens,
