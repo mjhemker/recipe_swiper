@@ -117,8 +117,19 @@ async function randomSelection(): Promise<any[]> {
 export const mealdbProvider: RecipeProvider = {
   async search(params: FetchParams): Promise<ProviderResult> {
     const limit = Math.max(1, params.limit ?? 20);
+    // Cuisine (Area) filters as-is
     const cuisines = (params.cuisines || []).filter(Boolean);
-    const mealTypes = (params.mealTypes || []).filter(Boolean);
+
+    // Map diet restrictions that TheMealDB represents as categories
+    const diets = (params.diets || []).map((d) => String(d).toLowerCase()).filter(Boolean);
+    const dietCategories: string[] = [];
+    if (diets.includes('vegan')) dietCategories.push('Vegan');
+    if (diets.includes('vegetarian')) dietCategories.push('Vegetarian');
+
+    // Merge requested meal types with diet-derived categories and dedupe
+    const mealTypes = Array.from(
+      new Set([...(params.mealTypes || []), ...dietCategories].filter(Boolean)),
+    );
 
     const cur = decodeCursor(params.cursor);
 
