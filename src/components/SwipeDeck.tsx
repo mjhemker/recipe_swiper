@@ -119,7 +119,7 @@ export default function SwipeDeck() {
   if (isError) {
     return (
       <div className="mt-6 text-center">
-        <p className="mb-3">We couldn\'t load recipes. Please try again.</p>
+        <p className="mb-3">We couldn’t load recipes. Please try again.</p>
         <button onClick={() => refetch()} className="px-4 py-2 rounded bg-black text-white">Retry</button>
       </div>
     );

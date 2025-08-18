@@ -32,7 +32,19 @@ export const useFavorites = create<FavoritesState>()(
     }),
     {
       name: 'favorites',
-      storage: createJSONStorage(() => (typeof window !== 'undefined' ? window.localStorage : undefined as any)),
+      storage: createJSONStorage(() => {
+        if (typeof window !== 'undefined') return window.localStorage;
+        // noop storage for SSR to satisfy type checker without using `any`
+        const noop: Storage = {
+          getItem: () => null,
+          setItem: () => {},
+          removeItem: () => {},
+          key: () => null,
+          length: 0,
+          clear: () => {},
+        };
+        return noop;
+      }),
     }
   )
 );

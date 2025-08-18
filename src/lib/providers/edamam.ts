@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { FetchParams, ProviderResult, Recipe, RecipeProvider, inferDifficulty } from "@/lib/models";
 
 const EDAMAM_BASE = "https://api.edamam.com/api/recipes/v2";

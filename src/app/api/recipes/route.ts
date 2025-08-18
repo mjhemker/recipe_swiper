@@ -36,8 +36,9 @@ export async function GET(req: NextRequest) {
         },
       },
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('API /recipes error', err);
-    return NextResponse.json({ error: err?.message || 'Internal error' }, { status: 500 });
+    const message = err instanceof Error ? err.message : 'Internal error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

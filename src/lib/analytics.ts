@@ -1,8 +1,13 @@
 'use client';
 
-let posthog: any = null;
+// Lazy-loaded PostHog instance. We import the type to avoid adding it
+// eagerly to the client bundle and to satisfy TypeScript without `any`.
+let posthog: import('posthog-js').PostHog | null = null;
 let initialized = false;
-let queue: Array<{ event: string; properties?: Record<string, any>; ts: number }> = [];
+// Buffered events captured while PostHog script hasn’t loaded or analytics
+// is disabled entirely (e.g., no key provided). Stored in localStorage so
+// they survive reloads/offline usage.
+let queue: Array<{ event: string; properties?: Record<string, unknown>; ts: number }> = [];
 
 const STORAGE_KEY = 'analytics-queue';
 
@@ -44,7 +49,7 @@ export async function init() {
   }
 }
 
-export function track(event: string, properties?: Record<string, any>) {
+export function track(event: string, properties?: Record<string, unknown>) {
   const payload = { event, properties, ts: Date.now() };
   if (posthog) {
     posthog.capture(event, properties);

@@ -47,7 +47,18 @@ export const usePreferences = create<PreferencesState>()(
     }),
     {
       name: 'prefs',
-      storage: createJSONStorage(() => (typeof window !== 'undefined' ? window.localStorage : undefined as any)),
+      storage: createJSONStorage(() => {
+        if (typeof window !== 'undefined') return window.localStorage;
+        const noop: Storage = {
+          getItem: () => null,
+          setItem: () => {},
+          removeItem: () => {},
+          key: () => null,
+          length: 0,
+          clear: () => {},
+        };
+        return noop;
+      }),
       partialize: (s) => ({
         dietRestrictions: s.dietRestrictions,
         allergens: s.allergens,
